@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StartNow</title>
+<meta name="claude:search" content="StartNow is a holiday study planner with a strategies picker and a research page with citations that helps students stop procrastinating using research-backed techniques. You list your holiday tasks, say why each feels hard, break it into small steps, write if-then plans and WOOP plans, schedule steps on a calendar with rest days, and check in each day. Clean coral and dark plum design, like a calm productivity app or study planner.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f7f6f2,#141116);--card:light-dark(#ffffff,#1f1a22);--ink:light-dark(#18151b,#f3efe9);--mute:light-dark(#5f5866,#b3abb9);
+--line:light-dark(#e3dfd8,#352d3a);--acc:#ff5a36;--accink:light-dark(#c2361a,#ff8466);--plum:light-dark(#2a1838,#2a1838);--soft:light-dark(#fff0eb,#3a2024);--ok:light-dark(#1d7a55,#5fd3a0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,6vw,52px);font-weight:800}
+h2{font-size:clamp(24px,3.4vw,32px);font-weight:800;margin-bottom:6px}
+h3{font-size:19px;font-weight:700}
+p{margin:.4em 0}
+a{color:var(--accink)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}
+header{background:var(--plum);color:#f3efe9}
+.top{display:flex;align-items:center;gap:16px;padding-block:14px;flex-wrap:wrap}
+.logo{font:800 22px Archivo,sans-serif;letter-spacing:-.02em;color:#fff;text-decoration:none}
+.logo b{color:var(--acc)}
+nav{display:flex;gap:4px;overflow-x:auto;margin-left:auto}
+nav a{flex:none;color:#e9dff0;text-decoration:none;padding:10px 14px;border-radius:999px;font-weight:600;min-height:44px;display:flex;align-items:center}
+nav a[aria-current]{background:var(--acc);color:#1a0d06}
+nav a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+main.wrap{padding-top:28px;padding-bottom:60px}
+section[data-view]{display:none}section[data-view].on{display:block}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.hero{background:var(--acc);color:#1a0d06;border-radius:22px;padding:clamp(20px,4vw,40px);display:grid;gap:18px}
+.hero .lbl{font-weight:600;opacity:.8}
+.hero .step{font:800 clamp(26px,4.4vw,44px)/1.08 Archivo,sans-serif}
+.hero .ifthen{font-size:18px;max-width:60ch}
+.hero .row button{background:#1a0d06;color:#fff}
+.hero .row button.ghost{background:transparent;color:#1a0d06;border:2px solid #1a0d06}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font:600 16px "Instrument Sans",sans-serif;border:0;border-radius:12px;padding:10px 16px;min-height:44px;cursor:pointer;background:var(--ink);color:var(--bg)}
+button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+button.acc{background:var(--acc);color:#1a0d06}
+button.sm{min-height:36px;padding:6px 12px;font-size:14px}
+input,select,textarea{font:16px "Instrument Sans",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+textarea{min-height:70px;resize:vertical}
+label{display:block;font-weight:600;font-size:14px;margin:10px 0 4px;color:var(--mute)}
+.mute{color:var(--mute)}.small{font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--bg);color:var(--ink);border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:500}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tip{background:var(--soft);border-radius:12px;padding:12px 14px;margin-top:10px}
+.bar{height:10px;border-radius:9px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--acc)}
+ul.steps{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+ul.steps li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+ul.steps li.done .t{text-decoration:line-through;color:var(--mute)}
+input[type=checkbox]{width:24px;height:24px;min-height:0;accent-color:var(--acc)}
+.task{margin-bottom:20px}
+.task summary{cursor:pointer;list-style:none;display:grid;gap:8px}
+.task summary::-webkit-details-marker{display:none}
+.task .meta{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.split{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:16px}
+.steprow{display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:8px;align-items:center}
+.days{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.day{border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--card);min-height:120px}
+.day.rest{background:repeating-linear-gradient(135deg,var(--card) 0 10px,var(--bg) 10px 20px)}
+.day.today{outline:3px solid var(--acc)}
+.day h4{margin:0 0 4px;font:700 15px Archivo,sans-serif;display:flex;justify-content:space-between;gap:6px}
+.day .it{font-size:13px;padding:4px 0;border-top:1px solid var(--line)}
+.day .it.d{text-decoration:line-through;color:var(--mute)}
+.load{font-size:13px;color:var(--mute)}
+.warn{border-left:4px solid var(--acc);padding:10px 14px;background:var(--soft);border-radius:0 12px 12px 0;margin:12px 0}
+.why{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.why .card p.src{font-size:13px;color:var(--mute)}
+.timer{font:800 56px Archivo,sans-serif;font-variant-numeric:tabular-nums}
+dialog{border:0;border-radius:18px;padding:24px;max-width:520px;width:calc(100% - 32px);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:#0008}
+footer{border-top:1px solid var(--line);padding-block:24px;font-size:14px;color:var(--mute)}
+.empty{text-align:center;padding:30px 10px}
+.fresh{background:var(--plum);color:#f3efe9;border-radius:16px;padding:14px 18px;margin-bottom:20px}
+@media(prefers-reduced-motion:no-preference){.hero,.card{transition:transform .15s}}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+<a class="logo" href="#today">Start<b>Now</b></a>
+<nav id="nav">
+<a href="#today">Today</a><a href="#strategies">Strategies</a><a href="#tasks">My tasks</a><a href="#plan">Holiday plan</a><a href="#stuck">I'm stuck</a><a href="#research">Research</a>
+</nav></div></header>
+
+<main class="wrap">
+
+<section data-view="today">
+<div id="freshBox"></div>
+<div id="lapseBox"></div>
+<div class="hero" id="hero"></div>
+<div class="grid" style="margin-top:20px">
+<div class="card"><h3>Today's steps</h3><p class="mute small">Tick them off as you go. Small wins count.</p><ul class="steps" id="todaySteps"></ul></div>
+<div class="card"><h3>Set up your space (1 minute)</h3><p class="mute small">Just having your phone in sight uses up attention, even when it's face down.</p><div id="envList"></div>
+<label for="bundle">Your work-only treat</label><input id="bundle" placeholder="e.g. lo-fi playlist + hot chocolate, only while working">
+<p class="mute small">Temptation bundling: pair something you like with something you're avoiding, and only allow it during work.</p></div>
+<div class="card"><h3>Focus block</h3><p class="mute small">Optional. Pick a length that fits the step, not the other way round.</p>
+<div class="timer" id="timer">25:00</div>
+<div class="row"><button class="sm ghost" data-min="25">25 min</button><button class="sm ghost" data-min="45">45 min</button><button class="sm ghost" data-min="60">60 min</button></div>
+<div class="row" style="margin-top:10px"><button id="tStart" class="acc">Start</button><button id="tReset" class="ghost">Reset</button></div></div>
+</div>
+</section>
+
+<section data-view="tasks">
+<h2>Everything you need to do this holiday</h2>
+<p class="mute">Get it all out of your head first. Then for each task: say why it feels hard, cut it into steps, and plan exactly when you start.</p>
+<form id="addTask" class="card" style="margin:16px 0 24px">
+<div class="split" style="margin-top:0">
+<div><label for="tName">Task</label><input id="tName" required placeholder="e.g. History IA draft"></div>
+<div><label for="tSub">Subject</label><input id="tSub" placeholder="e.g. History"></div>
+<div><label for="tDue">Due</label><input id="tDue" type="date"></div>
+<div><label for="tEst">Your honest time guess (hours)</label><input id="tEst" type="number" min="0.5" step="0.5" placeholder="e.g. 6"></div>
+</div>
+<div class="row" style="margin-top:14px"><button class="acc" type="submit">Add task</button></div>
+</form>
+<div id="taskList"></div>
+</section>
+
+<section data-view="plan">
+<h2>Your holiday, blocked out</h2>
+<p class="mute">Put work on specific days and protect real rest days. Holidays should still feel like holidays.</p>
+<div class="card" style="margin:16px 0">
+<div class="split" style="margin-top:0">
+<div><label for="hStart">Holiday starts</label><input id="hStart" type="date"></div>
+<div><label for="hEnd">Holiday ends</label><input id="hEnd" type="date"></div>
+</div>
+<div id="planStats"></div>
+</div>
+<p class="mute small">Tap a day's name to mark it as a rest day. Assign steps to days in My tasks.</p>
+<div class="days" id="days"></div>
+</section>
+
+<section data-view="stuck">
+<h2>Stuck right now? Name the feeling.</h2>
+<p class="mute">Procrastination is usually avoiding a feeling, not laziness. Pick what fits and do the first thing it says.</p>
+<div class="chips" id="feelChips" style="margin:16px 0"></div>
+<div id="feelOut"></div>
+</section>
+
+<section data-view="strategies">
+<h2>What's your problem right now?</h2>
+<p class="mute">Tap the one that fits. You get one strategy and three things to do. That's it.</p>
+<div class="chips" id="sitChips" style="margin:16px 0"></div>
+<div id="stratPick"></div>
+<h3 style="margin:28px 0 12px">All strategies</h3>
+<div class="why" id="stratList"></div>
+</section>
+
+<section data-view="research">
+<h2>The research behind StartNow</h2>
+<p class="mute" style="max-width:70ch">Every strategy in this tool comes from peer-reviewed psychology. Here is what each study found, how StartNow uses it, and the full reference so you can check it yourself.</p>
+<div class="card" style="margin:16px 0"><h3>Why procrastination matters</h3>
+<p>Procrastination is choosing to delay something you intend to do, even though you expect to be worse off for it. Estimates suggest 80 to 95% of university students procrastinate, and about half do so regularly and problematically (Steel, 2007). It is linked to lower grades (Kim &amp; Seo, 2015) and more stress (Sirois, 2014).</p>
+<p>The key finding behind this tool: procrastination is mainly a problem of <b>managing feelings</b>, not managing time. We put off tasks that feel boring, confusing or threatening to get short-term relief (Sirois &amp; Pychyl, 2013). So StartNow focuses on making the start easier and less unpleasant, planning specifically, and recovering kindly from slips. Programs that combine these techniques have reduced procrastination in randomised trials (Rozental et al., 2015).</p></div>
+<div class="row" style="margin-bottom:14px"><button class="sm ghost" id="copyRefs">Copy full reference list (APA 7)</button></div>
+<div id="resList"></div>
+<div class="card" style="margin-top:20px"><h3>Reference list</h3><ol id="refList" class="small" style="padding-left:20px;margin:8px 0 0"></ol></div>
+</section>
+</main>
+
+<footer><div class="wrap">
+<p>Everything you enter stays in this browser on this device. Nothing is sent anywhere.</p>
+<div class="row"><button class="sm ghost" id="share">Copy my plan to send a friend</button><button class="sm ghost" id="exp">Copy backup</button><button class="sm ghost" id="imp">Restore backup</button><button class="sm ghost" id="reset">Clear everything</button></div>
+<p id="note" class="small" aria-live="polite"></p>
+<p>Made by students for a CAS project.</p>
+</div></footer>
+
+<dialog id="dlg"><div id="dlgBody"></div></dialog>
+
+<script>
+{
+const KEY='startnow-v1';
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parse=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const today=()=>ymd(new Date());
+const addDays=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return ymd(d)};
+const fmt=s=>parse(s).toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'});
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9);
+const $=s=>document.querySelector(s);
+
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S){S={tasks:[],rest:[],bundle:'',env:{},start:today(),end:addDays(today(),20),seen:''}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+const FEELS=[
+{k:'boring',l:'Boring',tip:'Make it less boring, not more important. Bundle it with a treat you only get while working, set a short focus block, and race yourself.',act:['Pick your work-only treat (music, drink, nice spot) and start it now.','Set a 25 minute focus block.','Do the most mechanical part first: formatting, gathering sources, copying notes.']},
+{k:'confusing',l:'Confusing',tip:"Confusion feels like 'I can't', but it's really 'I don't know the next step yet'. Turn it into one question.",act:['Write the one question you would ask your teacher right now.','Spend 10 minutes finding the answer: rubric, notes, textbook, a classmate.','Write down what the first step is now that you know.']},
+{k:'scary',l:'Scary / stressful',tip:"Fear of doing it badly is the most common cause of delay. Give yourself permission to do a rough first version nobody will see.",act:['Write a "bad first draft" title at the top: this is allowed to be terrible.','Write for 10 minutes without editing or deleting.','Notice: the worst part (starting) is now done.']},
+{k:'big',l:'Too big',tip:'Huge tasks feel impossible because your brain cannot see a start. Cut it until the first step takes under 30 minutes and you can picture doing it.',act:['Open My tasks and split this into steps of 15 to 45 minutes.','Make the first step physical: "open the doc and paste the rubric".','Do only that step. Decide about the next one afterwards.']},
+{k:'tired',l:'Tired / no energy',tip:"Low energy is real. Don't fight it with guilt; match the task to your energy or rest on purpose.",act:['Pick the easiest step on your list and do just that.','Or: take a proper 20 minute break (walk, food, no phone) and come back.','If you have done nothing today and it is late, plan tomorrow\'s first step and stop. That still counts.']},
+{k:'distracted',l:'Distracted',tip:"Willpower loses to design. Change your surroundings so the distraction takes effort to reach.",act:['Phone in another room, or at least out of sight.','Close every tab you don\'t need for this step.','Write the distracting thought on paper to deal with later, then go back.']}
+];
+const ENV=['Phone in another room or out of sight','Unneeded tabs and apps closed','Water or a snack nearby','I know my first step'];
+
+
+const allSteps=()=>S.tasks.flatMap(t=>t.steps.map(s=>({...s,task:t})));
+const taskPct=t=>t.steps.length?Math.round(100*t.steps.filter(s=>s.done).length/t.steps.length):0;
+
+/* routing */
+const VIEWS=['today','strategies','tasks','plan','stuck','research'];
+function route(){
+  let v=location.hash.slice(1);if(v==='why')v='research';if(!VIEWS.includes(v))v='today';
+  document.querySelectorAll('section[data-view]').forEach(s=>s.classList.toggle('on',s.dataset.view===v));
+  document.querySelectorAll('#nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v));
+  render();
+}
+
+/* TODAY */
+function renderToday(){
+  const t=today();
+  const todays=allSteps().filter(s=>s.day===t);
+  const next=todays.find(s=>!s.done)||allSteps().find(s=>!s.done&&(!s.day||s.day>=t));
+  const h=$('#hero');
+  if(!S.tasks.length){
+    h.innerHTML=`<div class="lbl">Holiday mode, but with a plan</div><div class="step">Stop dreading it. Start with one small step.</div><p class="ifthen">List what you need to do, cut it into small pieces and decide exactly when you'll start. It takes about 3 minutes. Everything stays on your device.</p><div class="row"><button data-go="tasks">List my tasks</button><button class="ghost" data-go="stuck">I'm stuck right now</button></div>`;
+  }else if(next){
+    const it=next.task.ifthen||{};
+    const plan=it.when?`If it's <b>${esc(it.when)}</b>${it.where?` and I'm <b>${esc(it.where)}</b>`:''}, then I will <b>${esc(next.text.charAt(0).toLowerCase()+next.text.slice(1))}</b>.`:`Tip: write an if-then plan for "${esc(next.task.name)}" in My tasks. It makes starting much more likely.`;
+    h.innerHTML=`<div class="lbl">Your next step · ${esc(next.task.name)}${next.mins?` · about ${next.mins} min`:''}</div><div class="step">${esc(next.text)}</div><p class="ifthen">${plan}</p><div class="row"><button data-done="${next.task.id}|${next.id}">Done it</button><button class="ghost" data-go="stuck">I'm stuck</button></div>`;
+  }else{
+    h.innerHTML=`<div class="lbl">Nothing left on the list</div><div class="step">You're clear. Enjoy the rest of your day.</div><p class="ifthen">Got more to do? Add steps to a task, or add a new task.</p><div class="row"><button data-go="tasks">My tasks</button></div>`;
+  }
+  $('#todaySteps').innerHTML=todays.length?todays.map(s=>`<li class="${s.done?'done':''}"><input type="checkbox" aria-label="Done" data-tick="${s.task.id}|${s.id}" ${s.done?'checked':''}><span class="t">${esc(s.text)}<br><span class="mute small">${esc(s.task.name)}</span></span><span class="mute small">${s.mins?s.mins+' min':''}</span></li>`).join(''):`<li><span></span><span class="mute">No steps planned for today. Assign some days in My tasks, or take a real rest day.</span><span></span></li>`;
+  const env=S.env[t]||[];
+  $('#envList').innerHTML=ENV.map((e,i)=>`<label style="display:flex;gap:10px;align-items:center;color:var(--ink);font-weight:500;font-size:16px"><input type="checkbox" data-env="${i}" ${env.includes(i)?'checked':''}>${e}</label>`).join('');
+  $('#bundle').value=S.bundle||'';
+  // lapse: undone steps before today
+  const missed=allSteps().filter(s=>s.day&&s.day<t&&!s.done);
+  $('#lapseBox').innerHTML=missed.length?`<div class="card" style="margin-bottom:20px;border-color:var(--acc)"><h3>${missed.length} step${missed.length>1?'s':''} from earlier didn't happen. That's normal.</h3><p>Plans slip for everyone. Beating yourself up makes you avoid the work more; people who go easy on themselves after a bad day actually procrastinate less next time. What matters is the restart.</p><div class="row" style="margin-top:10px"><button class="acc" id="moveToday">Move them to today</button><button class="ghost" id="spread">Spread them over the next days</button><button class="ghost" data-go="tasks">Make them smaller</button></div></div>`:'';
+  // fresh start
+  const d=new Date(),md=`${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+  const why=md==='01-01'?'It is a new year':d.getDate()===1?'It is a new month':d.getDay()===1?'It is a new week':md==='12-27'?'The festive days are over':'';
+  $('#freshBox').innerHTML=why&&S.tasks.length?`<div class="fresh"><b>${why}.</b> A natural moment to reset. Whatever happened before, today's plan starts clean.</div>`:'';
+}
+
+/* TASKS */
+function renderTasks(){
+  const L=$('#taskList');
+  if(!S.tasks.length){L.innerHTML=`<div class="card empty"><h3>No tasks yet</h3><p class="mute">Add everything: homework, revision, IA work, reading. Getting it out of your head is step one.</p></div>`;return}
+  const dayOpts=sel=>`<option value="">No day yet</option>`+daysList().map(d=>`<option value="${d}" ${d===sel?'selected':''}>${fmt(d)}${S.rest.includes(d)?' (rest)':''}</option>`).join('');
+  L.innerHTML=S.tasks.map(t=>{
+    const f=FEELS.find(x=>x.k===t.feel);const pct=taskPct(t);const w=t.woop||{};const it=t.ifthen||{};
+    const planned=t.steps.reduce((a,s)=>a+(+s.mins||0),0);
+    return `<details class="card task" ${t.open?'open':''} data-task="${t.id}">
+<summary><div class="row" style="justify-content:space-between"><h3>${esc(t.name)}</h3><span class="mute small">${pct}% done</span></div>
+<div class="bar"><i style="width:${pct}%"></i></div>
+<div class="meta">${t.sub?`<span>${esc(t.sub)}</span>`:''}${t.due?`<span>Due ${fmt(t.due)}</span>`:''}${t.est?`<span>Your guess ${t.est} h, plan for ${Math.round(t.est*1.5*2)/2} h</span>`:''}<span>${t.steps.length} steps, ${Math.round(planned/6)/10} h planned</span></div></summary>
+<div class="split">
+<div><h3>1. Why does it feel hard?</h3><div class="chips" style="margin-top:8px">${FEELS.map(x=>`<button class="chip sm" aria-pressed="${t.feel===x.k}" data-feel="${x.k}">${x.l}</button>`).join('')}</div>${f?`<div class="tip">${f.tip}</div>`:''}</div>
+<div><h3>2. Cut it into steps</h3><p class="mute small">Aim for 15 to 45 minutes each. The first one should be something you can physically start.</p>
+<ul class="steps">${t.steps.map(s=>`<li class="${s.done?'done':''}"><input type="checkbox" aria-label="Done" data-tick="${t.id}|${s.id}" ${s.done?'checked':''}><span class="t">${esc(s.text)}<br><select class="sm" data-day="${s.id}" aria-label="Day" style="min-height:34px;padding:4px 8px;font-size:14px;margin-top:4px;width:auto">${dayOpts(s.day)}</select></span><button class="sm ghost" data-del="${s.id}" aria-label="Remove step">✕</button></li>`).join('')}</ul>
+<div class="steprow" style="margin-top:10px"><input placeholder="${t.steps.length?'Next step':'First step, e.g. open the doc and paste the rubric'}" data-new="text"><input type="number" min="5" step="5" placeholder="min" data-new="mins" aria-label="Minutes"><select data-new="day" aria-label="Day">${dayOpts('')}</select><button class="sm acc" data-add>Add</button></div></div>
+<div><h3>3. If-then plan</h3><p class="mute small">When and where will you start? Be specific.</p>
+<label>If it's... (time or trigger)</label><input data-it="when" value="${esc(it.when)}" placeholder="after breakfast on weekdays">
+<label>and I'm... (place)</label><input data-it="where" value="${esc(it.where)}" placeholder="at the kitchen table">
+<p class="mute small">...then I will do my next step.</p></div>
+<div><h3>4. WOOP it</h3>
+<label>Wish: what do you want?</label><input data-w="wish" value="${esc(w.wish)}" placeholder="Finish the draft by 2 January">
+<label>Outcome: best thing about getting there?</label><input data-w="outcome" value="${esc(w.outcome)}" placeholder="A stress-free last week of holiday">
+<label>Obstacle: what inside you will get in the way?</label><input data-w="obstacle" value="${esc(w.obstacle)}" placeholder="I'll open TikTok 'for a second'">
+<label>Plan: if that obstacle shows up, then I will...</label><input data-w="plan" value="${esc(w.plan)}" placeholder="put my phone in the hallway and open the doc">
+</div></div>
+<div class="row" style="margin-top:16px;justify-content:flex-end"><button class="sm ghost" data-rm>Delete task</button></div>
+</details>`}).join('');
+}
+
+/* PLAN */
+function daysList(){const a=[];let d=S.start;if(!d||!S.end||S.end<d)return a;while(d<=S.end&&a.length<60){a.push(d);d=addDays(d,1)}return a}
+function renderPlan(){
+  $('#hStart').value=S.start||'';$('#hEnd').value=S.end||'';
+  const ds=daysList(),steps=allSteps(),t=today();
+  $('#days').innerHTML=ds.map(d=>{const its=steps.filter(s=>s.day===d),m=its.reduce((a,s)=>a+(+s.mins||0),0),rest=S.rest.includes(d);
+    return `<div class="day ${rest?'rest':''} ${d===t?'today':''}"><h4><button class="sm ghost" style="padding:2px 8px;min-height:32px" data-rest="${d}" aria-pressed="${rest}">${fmt(d)}</button></h4><div class="load">${rest?'Rest day':m?`${Math.round(m/6)/10} h of work`:'Free'}</div>${its.map(s=>`<div class="it ${s.done?'d':''}">${esc(s.text)}</div>`).join('')}</div>`}).join('');
+  const est=S.tasks.reduce((a,t)=>a+(+t.est||0),0)*1.5,planned=steps.reduce((a,s)=>a+(+s.mins||0),0)/60;
+  const lastThird=ds.slice(Math.floor(ds.length*2/3));
+  const late=steps.filter(s=>lastThird.includes(s.day)).reduce((a,s)=>a+(+s.mins||0),0)/60;
+  const restInPlan=steps.filter(s=>S.rest.includes(s.day)&&!s.done).length;
+  const msgs=[];
+  if(est&&planned<est*0.8)msgs.push(`You've planned ${planned.toFixed(1)} h, but with a realistic buffer your tasks need about ${est.toFixed(1)} h. Add steps or start earlier.`);
+  if(planned>2&&late/planned>0.4)msgs.push(`${Math.round(100*late/planned)}% of your work sits in the last third of the holiday. Move some earlier so a bad week can't sink you.`);
+  if(restInPlan)msgs.push(`${restInPlan} step${restInPlan>1?'s are':' is'} on a rest day. Move ${restInPlan>1?'them':'it'} or let the rest day go.`);
+  const restCount=ds.filter(d=>S.rest.includes(d)).length;
+  $('#planStats').innerHTML=`<p class="small" style="margin-top:12px"><b>${planned.toFixed(1)} h</b> planned · <b>${est.toFixed(1)} h</b> needed with buffer · <b>${restCount}</b> rest day${restCount===1?'':'s'}</p>`+msgs.map(m=>`<div class="warn">${m}</div>`).join('')+(!restCount&&ds.length>6?`<div class="warn">No rest days yet. Pick at least one or two; rest is part of the plan.</div>`:'');
+}
+
+/* STUCK */
+let feelPick='';
+function renderStuck(){
+  $('#feelChips').innerHTML=FEELS.map(f=>`<button class="chip" aria-pressed="${feelPick===f.k}" data-stuck="${f.k}">${f.l}</button>`).join('');
+  const f=FEELS.find(x=>x.k===feelPick);
+  $('#feelOut').innerHTML=f?`<div class="hero"><div class="lbl">${f.l}</div><div class="step" style="font-size:clamp(22px,3vw,30px)">${f.tip}</div><ol style="font-size:18px;margin:0;padding-left:22px">${f.act.map(a=>`<li style="margin:6px 0">${a}</li>`).join('')}</ol></div>`:'';
+}
+const SITS=[
+{k:'start',l:"I can't make myself start"},
+{k:'distract',l:'I keep getting distracted'},
+{k:'much',l:'I have way too much to do'},
+{k:'bored',l:"It's so boring"},
+{k:'lapse',l:'I already messed up'},
+{k:'revise',l:'I need to revise / study'},
+{k:'later',l:"I'll do it later (I won't)"}
+];
+const STRATS=[
+{t:'Shrink the first step',sit:['start','much'],time:'2 min',one:"Your brain can't start 'do the essay'. It can start 'open the doc'.",do:['Write the task down.','Ask: what is the very first physical action? (open, find, paste, write one line)','Do only that. You can stop after, but you usually won\'t.'],ex:'"Do IA" becomes "open the IA doc and paste the rubric at the top".',go:['Break a task down','tasks'],r:'Steel 2007, McCrea 2008'},
+{t:'If-then plan',sit:['start','later'],time:'1 min',one:"Decide exactly when and where, so you don't have to decide again later.",do:['Pick a moment that happens anyway (after breakfast, after lunch, when I get home).','Pick a place.','Say it as: "If it\'s ___ and I\'m at ___, then I will ___."'],ex:'"If it\'s after breakfast and I\'m at my desk, then I will write the intro."',go:['Write one','tasks'],r:'Gollwitzer & Sheeran 2006'},
+{t:'WOOP',sit:['later','start'],time:'3 min',one:'Picture the goal, then the thing inside you that will stop you, then plan for it.',do:['Wish: what do you want to get done?','Outcome: picture the best result for 30 seconds.','Obstacle + Plan: what will get in your way? "If that happens, then I will ___."'],ex:'Wish: finish my bio notes. Obstacle: I\'ll pick up my phone. Plan: if I reach for it, I put it in the hallway.',go:['Do a WOOP','tasks'],r:'Oettingen 2014, Duckworth et al. 2011'},
+{t:'Phone in another room',sit:['distract'],time:'30 sec',one:'Willpower loses to distance. Make distractions annoying to reach.',do:['Put your phone in another room (not face down, actually away).','Close every tab you don\'t need.','Keep a scrap of paper for random thoughts; deal with them later.'],ex:'Phone charging in the kitchen while you work in your room.',go:['Open checklist','today'],r:'Ward et al. 2017'},
+{t:'Temptation bundle',sit:['bored'],time:'1 min',one:'Only allow yourself something you love while doing the thing you avoid.',do:['Pick a treat: a playlist, a podcast for easy tasks, a drink, a café.','Rule: you only get it while working.','Start the treat and the task together.'],ex:'Your favourite playlist only plays during maths practice.',go:['Pick my treat','today'],r:'Milkman et al. 2014'},
+{t:'Name the feeling',sit:['start','bored'],time:'1 min',one:"You're not lazy. You're avoiding a feeling. Name it and the fix gets obvious.",do:['Ask: is it boring, confusing, scary, too big, or am I tired?','Tap that feeling in "I\'m stuck".','Do the first action it gives you.'],ex:'"Confusing" turns into "write the one question I\'d ask my teacher".',go:["I'm stuck",'stuck'],r:'Sirois & Pychyl 2013'},
+{t:'Plan for 1.5× the time',sit:['much','later'],time:'1 min',one:'Everyone underestimates how long work takes. Plan for it.',do:['Guess how long the task will take.','Multiply by 1.5.','Count back from the deadline and start then.'],ex:'You think 4 hours, so plan 6 and start a week earlier than you wanted to.',go:['See my plan','plan'],r:'Buehler et al. 1994'},
+{t:'Block out your week',sit:['much','later'],time:'5 min',one:'Give work specific days, and give rest specific days too.',do:['Put each small step on a day.','Mark at least one or two real rest days.','Do more early in the holiday, not all at the end.'],ex:'Mon/Wed/Fri mornings for work, Christmas and weekends fully off.',go:['Open holiday plan','plan'],r:'Masicampo & Baumeister 2011'},
+{t:'Tell a friend',sit:['later','start'],time:'1 min',one:'A plan someone else knows about is much harder to skip.',do:['Copy your plan (button at the bottom of the page).','Send it to one friend.','Ask them to check in on a specific day. Offer to do the same for them.'],ex:'"I\'m finishing my TOK outline by Thursday. Ask me on Thursday."',go:null,r:'Ariely & Wertenbroch 2002'},
+{t:'Forgive yourself, then restart',sit:['lapse'],time:'1 min',one:"Guilt makes you avoid the task more. Self-forgiveness makes you come back.",do:["Say it: \"Yesterday didn't go to plan. That's normal.\"",'Pick the smallest next step.','Move missed steps forward (the Today page does it in one tap).'],ex:'Missed 3 days? Don\'t try to catch up all at once. Just do one step today.',go:['Restart on Today','today'],r:'Wohl et al. 2010, Sirois 2014'},
+{t:'Use a fresh start',sit:['lapse'],time:'30 sec',one:'New week, new month, after Christmas: use these as a clean restart.',do:['Pick the next landmark (Monday, the 27th, New Year).','Decide that is your "new start" date.','Put your first step on that day now.'],ex:'"From Monday, mornings are for coursework."',go:['Open holiday plan','plan'],r:'Dai et al. 2014'},
+{t:'Test yourself, don\'t reread',sit:['revise'],time:'20 min',one:'Rereading feels productive but barely works. Testing yourself does.',do:['Close your notes.','Write or say everything you remember, or do past questions.','Check what you missed and only reread that.'],ex:'Blank page: write all you know about the cell cycle, then check.',go:null,r:'Dunlosky et al. 2013'},
+{t:'Spread revision out',sit:['revise','much'],time:'2 min',one:'Short sessions across several days beat one long cram.',do:['Split a topic into 3 or 4 short sessions.','Put them on different days, with gaps between.','Start each session by testing what you remember.'],ex:'Chemistry: 30 minutes on Mon, Wed, Sat instead of 2 hours on Sunday.',go:['Plan sessions','tasks'],r:'Dunlosky et al. 2013'},
+{t:'Track small wins',sit:['bored','lapse'],time:'10 sec',one:'Seeing progress is one of the biggest motivators there is.',do:['Tick off every step, even tiny ones.','Look at your progress bar when you feel stuck.','Notice: you are further along than it feels.'],ex:'3 of 8 steps done is 38%. That is real progress.',go:['See my tasks','tasks'],r:'Amabile & Kramer 2011'}
+];
+let sitPick='',stratIdx=0;
+function stratCard(x,big){return `<div class="${big?'hero':'card'}"><div class="row" style="justify-content:space-between"><h3 ${big?'style="font-size:clamp(24px,3.4vw,34px)"':''}>${x.t}</h3><span class="${big?'lbl':'mute small'}">${x.time}</span></div><p ${big?'style="font-size:18px"':''}>${x.one}</p><ol style="padding-left:22px;margin:6px 0">${x.do.map(d=>`<li style="margin:4px 0">${d}</li>`).join('')}</ol><p class="${big?'':'mute '}small"><b>Example:</b> ${x.ex}</p>${big?`<div class="row">${x.go?`<button data-go="${x.go[1]}">${x.go[0]}</button>`:''}<button class="ghost" id="another">Show another</button></div>`:x.go?`<button class="sm ghost" data-go="${x.go[1]}" style="margin-top:6px">${x.go[0]}</button>`:''}<p class="${big?'':'src'} small" style="margin-top:8px;opacity:.8">Research: ${x.r}</p></div>`}
+function renderStrat(){
+  $('#sitChips').innerHTML=SITS.map(x=>`<button class="chip" aria-pressed="${sitPick===x.k}" data-sit="${x.k}">${x.l}</button>`).join('');
+  const m=STRATS.filter(x=>x.sit.includes(sitPick));
+  $('#stratPick').innerHTML=m.length?stratCard(m[stratIdx%m.length],true):'';
+  $('#stratList').innerHTML=STRATS.map(x=>stratCard(x,false)).join('');
+}
+const REFS=[
+['amabile','Amabile, T. M., & Kramer, S. J. (2011). <i>The progress principle: Using small wins to ignite joy, engagement, and creativity at work.</i> Harvard Business Review Press.',''],
+['ariely','Ariely, D., & Wertenbroch, K. (2002). Procrastination, deadlines, and performance: Self-control by precommitment. <i>Psychological Science, 13</i>(3), 219–224.','10.1111/1467-9280.00441'],
+['buehler','Buehler, R., Griffin, D., & Ross, M. (1994). Exploring the "planning fallacy": Why people underestimate their task completion times. <i>Journal of Personality and Social Psychology, 67</i>(3), 366–381.','10.1037/0022-3514.67.3.366'],
+['dai','Dai, H., Milkman, K. L., & Riis, J. (2014). The fresh start effect: Temporal landmarks motivate aspirational behavior. <i>Management Science, 60</i>(10), 2563–2582.','10.1287/mnsc.2014.1901'],
+['duckworth','Duckworth, A. L., Grant, H., Loew, B., Oettingen, G., & Gollwitzer, P. M. (2011). Self-regulation strategies improve self-discipline in adolescents: Benefits of mental contrasting and implementation intentions. <i>Educational Psychology, 31</i>(1), 17–26.','10.1080/01443410.2010.506003'],
+['dunlosky','Dunlosky, J., Rawson, K. A., Marsh, E. J., Nathan, M. J., & Willingham, D. T. (2013). Improving students\' learning with effective learning techniques: Promising directions from cognitive and educational psychology. <i>Psychological Science in the Public Interest, 14</i>(1), 4–58.','10.1177/1529100612453266'],
+['gollwitzer','Gollwitzer, P. M., & Sheeran, P. (2006). Implementation intentions and goal achievement: A meta-analysis of effects and processes. <i>Advances in Experimental Social Psychology, 38</i>, 69–119.','10.1016/S0065-2601(06)38002-1'],
+['kim','Kim, K. R., & Seo, E. H. (2015). The relationship between procrastination and academic performance: A meta-analysis. <i>Personality and Individual Differences, 82</i>, 26–33.','10.1016/j.paid.2015.02.038'],
+['masicampo','Masicampo, E. J., & Baumeister, R. F. (2011). Consider it done! Plan making can eliminate the cognitive effects of unfulfilled goals. <i>Journal of Personality and Social Psychology, 101</i>(4), 667–683.','10.1037/a0024192'],
+['mccrea','McCrea, S. M., Liberman, N., Trope, Y., & Sherman, S. J. (2008). Construal level and procrastination. <i>Psychological Science, 19</i>(12), 1308–1314.','10.1111/j.1467-9280.2008.02240.x'],
+['milkman','Milkman, K. L., Minson, J. A., & Volpp, K. G. M. (2014). Holding the Hunger Games hostage at the gym: An evaluation of temptation bundling. <i>Management Science, 60</i>(2), 283–299.','10.1287/mnsc.2013.1784'],
+['oettingen','Oettingen, G. (2014). <i>Rethinking positive thinking: Inside the new science of motivation.</i> Current.',''],
+['rozental','Rozental, A., Forsell, E., Svensson, A., Andersson, G., & Carlbring, P. (2015). Internet-based cognitive-behavior therapy for procrastination: A randomized controlled trial. <i>Journal of Consulting and Clinical Psychology, 83</i>(4), 808–824.','10.1037/ccp0000023'],
+['sirois','Sirois, F. M. (2014). Procrastination and stress: Exploring the role of self-compassion. <i>Self and Identity, 13</i>(2), 128–145.','10.1080/15298868.2013.763404'],
+['siroisp','Sirois, F., & Pychyl, T. (2013). Procrastination and the priority of short-term mood regulation: Consequences for future self. <i>Social and Personality Psychology Compass, 7</i>(2), 115–127.','10.1111/spc3.12011'],
+['steel','Steel, P. (2007). The nature of procrastination: A meta-analytic and theoretical review of quintessential self-regulatory failure. <i>Psychological Bulletin, 133</i>(1), 65–94.','10.1037/0033-2909.133.1.65'],
+['ward','Ward, A. F., Duke, K., Gneezy, A., & Bos, M. W. (2017). Brain drain: The mere presence of one\'s own smartphone reduces available cognitive capacity. <i>Journal of the Association for Consumer Research, 2</i>(2), 140–154.','10.1086/691462'],
+['wohl','Wohl, M. J. A., Pychyl, T. A., & Bennett, S. H. (2010). I forgive myself, now I can study: How self-forgiveness for procrastinating can reduce future procrastination. <i>Personality and Individual Differences, 48</i>(7), 803–808.','10.1016/j.paid.2010.01.029']
+];
+const RES=[
+['Implementation intentions (if-then plans)','A meta-analysis of 94 independent studies (over 8,000 participants) found that forming "if situation X, then I will do Y" plans had a medium-to-large effect on reaching goals (d = 0.65). They work especially well for getting started, because the situation triggers the action automatically instead of relying on willpower in the moment.','Every task has an if-then plan, and the Today page shows your next step written as that plan.',['gollwitzer']],
+['Mental contrasting and WOOP','Positive fantasies alone can lower effort, because the brain feels as if the goal is already achieved. Contrasting the wish with the real obstacle, then planning for the obstacle (Wish, Outcome, Obstacle, Plan), improves follow-through. In a study with high-school students preparing for the PSAT, those taught mental contrasting with implementation intentions completed about 60% more practice questions than a control group.','Each task has a WOOP section, and the Strategies page offers a 3-minute WOOP.',['oettingen','duckworth']],
+['Task decomposition and concreteness','Steel\'s meta-analysis of procrastination research found that tasks are delayed more when they are unpleasant and when rewards are far away. McCrea et al. found that people delay tasks thought about in abstract terms more than the same tasks described concretely. Breaking work into specific, near-term steps attacks both causes.','"Cut it into steps" asks for 15 to 45 minute chunks with a physical first step.',['steel','mccrea']],
+['The planning fallacy','Students consistently underestimate how long their own work will take, even when they know similar past tasks ran late. In Buehler et al.\'s study, students finished their theses on average about three weeks later than their own "realistic" estimate.','StartNow adds a 50% buffer to every time estimate and warns you if your plan is short of it.',['buehler']],
+['Plan-making frees your mind','Unfinished goals keep popping into your head and disrupt other activities. Masicampo and Baumeister found that simply making a specific plan for the goal removed this interference, even before any work was done.','The Holiday plan puts every step on a day, so rest days can actually be restful.',['masicampo']],
+['Temptation bundling','Participants were given audiobooks they wanted to hear that were only available at the gym. Gym visits increased by about 51% at the start of the study compared with a control group, although the effect faded over time and after a holiday break.','The Today page asks you to pick a "work-only treat".',['milkman']],
+['Commitment devices and deadlines','Students who set their own deadlines performed better than students with no deadlines, but evenly spaced, externally set deadlines worked best. This suggests committing to specific intermediate dates helps, and spreading them out matters.','You can copy your plan to send to a friend, and each step gets its own day.',['ariely']],
+['Removing distractions','In experiments, participants with their smartphone in another room performed better on tests of working memory and fluid intelligence than those with the phone on the desk, even when it was turned off. Later replication attempts have found smaller or mixed effects, so treat this as a sensible precaution rather than a guaranteed boost.','The "Set up your space" checklist starts with putting your phone away.',['ward']],
+['Self-forgiveness and self-compassion','First-year students who forgave themselves for procrastinating before their first midterm procrastinated less before the second one. Self-compassion is also linked to lower stress among procrastinators. Being harsh on yourself increases the bad feeling you were avoiding, which feeds more avoidance.','When steps are missed, StartNow shows a no-guilt restart card and never resets a streak.',['wohl','sirois']],
+['The fresh start effect','People are more likely to begin goal-directed behaviour (searching for "diet", going to the gym, making commitments) after temporal landmarks such as the start of a new week, month, year, or after a birthday or holiday.','A "fresh start" banner appears on Mondays, the first of the month, after Christmas and on New Year.',['dai']],
+['Procrastination as mood repair','Procrastination is best understood as prioritising short-term mood: we avoid tasks that feel unpleasant to feel better now, at the cost of our future self. That is why "just manage your time better" advice often fails.','The "I\'m stuck" page asks which feeling you are avoiding and gives a matching fix.',['siroisp']],
+['Effective study techniques','A large review of ten learning techniques rated practice testing and distributed (spaced) practice as having high utility, while rereading and highlighting had low utility. Studying more effectively means less total time needed.','The Strategies page includes "Test yourself, don\'t reread" and "Spread revision out".',['dunlosky']],
+['Seeing progress','Analysis of nearly 12,000 diary entries found that making progress in meaningful work, even small wins, was the single most powerful boost to motivation on a given day.','Every task has a progress bar, and steps are ticked off on the Today page.',['amabile']],
+['Combining techniques works','An internet-delivered program combining these kinds of techniques (goal setting, breaking tasks down, managing distractions and unhelpful thoughts) reduced procrastination compared with a waitlist control in a randomised controlled trial.','StartNow combines several techniques rather than relying on a single trick.',['rozental']]
+];
+function renderRes(){
+  const num=k=>REFS.findIndex(r=>r[0]===k)+1;
+  $('#resList').innerHTML=RES.map(r=>`<div class="card" style="margin-bottom:14px"><h3>${r[0]}</h3><p><b>What researchers found.</b> ${r[1]}</p><p><b>How StartNow uses it.</b> ${r[2]}</p><p class="mute small">Sources: ${r[3].map(k=>{const x=REFS.find(y=>y[0]===k);return `<a href="#research" data-ref="${k}">[${num(k)}] ${x[1].split('(')[0].trim().replace(/,$/,'')} (${x[1].match(/\((\d{4})\)/)[1]})</a>`}).join('; ')}</p></div>`).join('');
+  $('#refList').innerHTML=REFS.map(r=>`<li id="ref-${r[0]}" style="margin:8px 0">${r[1]}${r[2]?` <a href="https://doi.org/${r[2]}" target="_blank" rel="noopener">https://doi.org/${r[2]}</a>`:''}</li>`).join('');
+}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-ref]');if(a){e.preventDefault();document.getElementById('ref-'+a.dataset.ref)?.scrollIntoView({behavior:'smooth',block:'center'})}});
+
+
+function render(){renderToday();renderTasks();renderPlan();renderStuck();renderStrat();renderRes()}
+
+/* events */
+const findTask=id=>S.tasks.find(t=>t.id===id);
+const note=m=>{$('#note').textContent=m;setTimeout(()=>{if($('#note').textContent===m)$('#note').textContent=''},4000)};
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button,[data-tick],[data-env]');if(!b)return;
+  const d=b.dataset,card=b.closest('[data-task]'),t=card&&findTask(card.dataset.task);
+  if(d.go){location.hash=d.go;return}
+  if(d.done){const[ti,si]=d.done.split('|');const s=findTask(ti).steps.find(x=>x.id===si);s.done=true;if(!s.day)s.day=today();save();render();note('Nice. One step closer.');return}
+  if(d.tick){const[ti,si]=d.tick.split('|');const s=findTask(ti).steps.find(x=>x.id===si);s.done=b.checked;save();render();return}
+  if(d.env!==undefined){const tt=today(),a=S.env[tt]||[],i=+d.env;S.env[tt]=b.checked?[...a,i]:a.filter(x=>x!==i);save();return}
+  if(d.feel&&t){e.preventDefault();t.feel=t.feel===d.feel?'':d.feel;t.open=true;save();renderTasks();return}
+  if(d.add!==undefined&&t){e.preventDefault();const tx=card.querySelector('[data-new=text]').value.trim();if(!tx)return;t.steps.push({id:uid(),text:tx,mins:+card.querySelector('[data-new=mins]').value||0,day:card.querySelector('[data-new=day]').value,done:false});t.open=true;save();render();setTimeout(()=>document.querySelector(`[data-task="${t.id}"] [data-new=text]`)?.focus(),0);return}
+  if(d.del&&t){e.preventDefault();t.steps=t.steps.filter(s=>s.id!==d.del);save();render();return}
+  if(d.rm!==undefined&&t){e.preventDefault();ask(`Delete "${t.name}" and its steps?`,()=>{S.tasks=S.tasks.filter(x=>x!==t);save();render()});return}
+  if(d.rest){S.rest=S.rest.includes(d.rest)?S.rest.filter(x=>x!==d.rest):[...S.rest,d.rest];save();renderPlan();renderTasks();return}
+  if(d.stuck){feelPick=feelPick===d.stuck?'':d.stuck;renderStuck();return}
+  if(d.sit){sitPick=sitPick===d.sit?'':d.sit;stratIdx=0;renderStrat();if(sitPick&&innerWidth<700)$('#stratPick').scrollIntoView({behavior:'smooth',block:'start'});return}
+  if(b.id==='another'){stratIdx++;renderStrat();return}
+  if(b.id==='copyRefs'){copy(REFS.map(r=>r[1].replace(/<[^>]+>/g,'')+(r[2]?' https://doi.org/'+r[2]:'')).join('\n\n'),'Reference list copied.');return}
+  if(b.id==='moveToday'){allSteps().forEach(s=>{if(s.day&&s.day<today()&&!s.done)findTask(s.task.id).steps.find(x=>x.id===s.id).day=today()});save();render();return}
+  if(b.id==='spread'){const free=daysList().filter(x=>x>=today()&&!S.rest.includes(x));let i=0;allSteps().forEach(s=>{if(s.day&&s.day<today()&&!s.done){findTask(s.task.id).steps.find(x=>x.id===s.id).day=free[i%Math.max(free.length,1)]||today();i++}});save();render();return}
+});
+document.addEventListener('change',e=>{
+  const el=e.target,card=el.closest('[data-task]'),t=card&&findTask(card.dataset.task);
+  if(t&&el.dataset.day){t.steps.find(s=>s.id===el.dataset.day).day=el.value;save();renderPlan();renderToday()}
+});
+document.addEventListener('input',e=>{
+  const el=e.target,card=el.closest('[data-task]'),t=card&&findTask(card.dataset.task);
+  if(t&&el.dataset.it){t.ifthen=t.ifthen||{};t.ifthen[el.dataset.it]=el.value;save();renderToday()}
+  if(t&&el.dataset.w){t.woop=t.woop||{};t.woop[el.dataset.w]=el.value;save()}
+  if(el.id==='bundle'){S.bundle=el.value;save()}
+  if(el.id==='hStart'||el.id==='hEnd'){S[el.id==='hStart'?'start':'end']=el.value;save();renderPlan();renderTasks()}
+});
+document.addEventListener('toggle',e=>{const t=e.target.dataset&&findTask(e.target.dataset.task);if(t){t.open=e.target.open;save()}},true);
+$('#addTask').addEventListener('submit',e=>{e.preventDefault();const n=$('#tName').value.trim();if(!n)return;
+  S.tasks.forEach(t=>t.open=false);
+  S.tasks.push({id:uid(),name:n,sub:$('#tSub').value.trim(),due:$('#tDue').value,est:+$('#tEst').value||0,feel:'',steps:[],woop:{},ifthen:{},open:true});
+  e.target.reset();save();render();note('Added. Now say why it feels hard and cut it into steps.')});
+
+/* dialog */
+function ask(msg,ok,extra=''){const dl=$('#dlg');$('#dlgBody').innerHTML=`<p style="font-size:18px">${esc(msg)}</p>${extra}<div class="row" style="margin-top:16px;justify-content:flex-end"><button class="ghost" id="dNo">Cancel</button><button class="acc" id="dYes">OK</button></div>`;
+  dl.showModal();$('#dNo').onclick=()=>dl.close();$('#dYes').onclick=()=>{const v=$('#dlgBody textarea')?.value;dl.close();ok(v)}}
+async function copy(text,m){try{await navigator.clipboard.writeText(text);note(m)}catch(e){ask('Copy this text:',()=>{},`<textarea style="min-height:160px">${esc(text)}</textarea>`)}}
+$('#exp').onclick=()=>copy(JSON.stringify(S),'Backup copied. Paste it somewhere safe, like a note to yourself.');
+$('#imp').onclick=()=>ask('Paste a backup to restore it. This replaces what is here now.',v=>{try{const o=JSON.parse(v);if(!o||!Array.isArray(o.tasks))throw 0;S=o;save();render();note('Restored.')}catch(e){note('That backup could not be read.')}},'<textarea placeholder="Paste backup here"></textarea>');
+$('#reset').onclick=()=>ask('Clear all tasks and plans on this device?',()=>{S={tasks:[],rest:[],bundle:'',env:{},start:today(),end:addDays(today(),20)};save();render()});
+$('#share').onclick=()=>{
+  const lines=['My holiday plan (StartNow):'];
+  S.tasks.forEach(t=>{lines.push(`\n${t.name}${t.due?' (due '+fmt(t.due)+')':''}`);t.steps.filter(s=>!s.done).forEach(s=>lines.push(`- ${s.text}${s.day?' on '+fmt(s.day):''}`))});
+  lines.push('\nCan you check in with me on these days?');
+  copy(lines.join('\n'),'Plan copied. Send it to a friend who will check on you.')};
+
+/* timer */
+let len=25*60,left=len,tick=null;
+const show=()=>{$('#timer').textContent=`${pad(Math.floor(left/60))}:${pad(left%60)}`};
+document.querySelectorAll('[data-min]').forEach(b=>b.onclick=()=>{len=+b.dataset.min*60;left=len;clearInterval(tick);tick=null;$('#tStart').textContent='Start';show()});
+$('#tStart').onclick=()=>{if(tick){clearInterval(tick);tick=null;$('#tStart').textContent='Resume';return}
+  $('#tStart').textContent='Pause';const end=Date.now()+left*1000;
+  tick=setInterval(()=>{left=Math.max(0,Math.round((end-Date.now())/1000));show();if(!left){clearInterval(tick);tick=null;$('#tStart').textContent='Start';$('#timer').textContent='Done!';note('Block finished. Tick off your step, then take a real break.')}},250)};
+$('#tReset').onclick=()=>{clearInterval(tick);tick=null;left=len;$('#tStart').textContent='Start';show()};
+
+window.addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>
